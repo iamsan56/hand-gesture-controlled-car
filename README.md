@@ -4,7 +4,7 @@ A two-board wireless vehicle: a glove-mounted ESP32 reads hand orientation from 
 MPU-series IMU and streams it over ESP-NOW to a second ESP32 on the car, which
 drives four DC motors through two L298N dual H-bridge drivers.
 
-## Repository contents
+## What's in this repo
 
 | Path | Description |
 |---|---|
@@ -16,7 +16,7 @@ drives four DC motors through two L298N dual H-bridge drivers.
 
 **Transmitter (glove).** An MPU6500/MPU6050-compatible IMU is read over I2C at
 400 kHz. Accelerometer and gyroscope samples are fused with a complementary
-filter (`alpha = 0.98`) to estimate pitch, roll and yaw. Each angle is clamped to
+filter (alpha = 0.98) to estimate pitch, roll and yaw. Each angle is clamped to
 ±90°, mapped to the 0–254 range, and packed into a three-byte `PacketData`
 structure that is sent to a fixed receiver MAC address every 50 ms.
 
@@ -30,7 +30,7 @@ one second.
 
 | Part | Notes |
 |---|---|
-| 2 × ESP32-S3 | One on the glove, one on the car. Exact board variant is `TODO(confirm in opencode)` |
+| 2 × ESP32-S3 | One on the glove, one on the car |
 | MPU6500 or MPU6050 | I2C address `0x68`, SDA = GPIO 8, SCL = GPIO 9 |
 | 2 × L298N | Four DC motors, right side on driver 1, left side on driver 2 |
 | 4 × DC gear motor | Differential drive chassis |
@@ -53,19 +53,13 @@ The two boards communicate over ESP-NOW in station mode. No router, access point
 SSID, or password is involved. The transmitter holds the receiver's MAC address in
 `receiverMacAddress[]` and must be updated to match the car board before flashing.
 
-ESP-NOW frames are sent **unencrypted** (`peerInfo.encrypt = false`). This is a
-bench demonstration link, not a hardened radio protocol.
+ESP-NOW frames are sent unencrypted (`peerInfo.encrypt = false`). This is a bench
+demonstration link, not a hardened radio protocol.
 
 ## Building and flashing
 
-Arduino IDE or `arduino-cli` with the ESP32 board package.
-
-| Item | Value |
-|---|---|
-| ESP32 Arduino core version | `TODO(confirm in opencode)` — the code uses `ledcAttach()` and `wifi_tx_info_t`, which are core 3.x APIs |
-| Board selection | `TODO(confirm in opencode)` |
-| Flash command | `TODO(confirm in opencode)` |
-| Power supply | `TODO(confirm in opencode)` |
+Arduino IDE or `arduino-cli` with the ESP32 board package (core 3.x, since the
+code uses `ledcAttach()` and `wifi_tx_info_t`).
 
 Flash the receiver first, note its MAC address, place that address in
 `receiverMacAddress[]` in the transmitter sketch, then flash the transmitter.
@@ -88,5 +82,4 @@ described as something it is not:
 
 ## License
 
-No license file is included. `TODO(confirm in opencode)` — add one before
-redistributing or accepting contributions.
+Copyright (c) 2026 Sanjeev D. All rights reserved.
