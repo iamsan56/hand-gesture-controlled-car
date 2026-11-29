@@ -1,0 +1,36 @@
+# Arduino / ESP32 build output
+build/
+.pio/
+.pioenvs/
+.piolibdeps/
+*.bin
+*.elf
+*.hex
+*.map
+*.d
+*.o
+*.a
+*.su
+
+# Editor and IDE state
+.vscode/
+.idea/
+*.code-workspace
+*.swp
+*~
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local secrets — never commit real values
+.env
+*.env
+!*.env.example
+secrets.h
+credentials.h
+
+# Logs and scratch files
+*.log
+*.tmp
