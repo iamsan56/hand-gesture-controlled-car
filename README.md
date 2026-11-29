@@ -10,7 +10,7 @@ drives four DC motors through two L298N dual H-bridge drivers.
 |---|---|
 | `firmware/FinalWorking/transmitter.ino` | Glove firmware: IMU read, orientation estimation, ESP-NOW transmit |
 | `firmware/FinalWorking/receiver.ino` | Car firmware: ESP-NOW receive, differential drive, signal-loss watchdog |
-| `presentations/Project_Overview.pptx` | Review 2 project presentation |
+| `presentations/Project_Overview.pptx` | Project Overview |
 
 ## How it works
 
